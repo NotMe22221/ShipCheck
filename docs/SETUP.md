@@ -12,7 +12,7 @@ Deadline: **Tue Dec 22, 2026, 12:00 PM Pacific = 2:00 PM Central.** Leave at lea
   npm install
   npm run check
   ```
-  (`check` = 51 unit tests + typecheck + bundle check + manifest schema validation.)
+  (`check` = 55 unit tests + typecheck + bundle check + manifest schema validation.)
 - Install the Forge CLI globally (no auth needed to install):
   ```powershell
   npm install -g @forge/cli
@@ -70,17 +70,17 @@ While iterating you can run `forge tunnel` to serve local code against the dev i
 
 ## 6. Verify on the development site **[AUTH]**
 
-1. Create a test project (e.g. key `NWN`, "Northwind Notes", fictional).
-2. Create fictional issues and move them to statuses that cover every case:
-   - NWN-1 Done, NWN-2 Done, NWN-3 In Progress, NWN-4 To Do.
-   - One issue in a project your **second, non-admin test user** cannot browse (use a permission scheme or issue security), to show the private case.
+1. Create a project on your dev site (your choice of name and key).
+2. Create real issues there and move them to statuses that cover every case. Write the keys in the table in `docs/DEMO_SCRIPT.md`:
+   - two issues in Done, one In Progress (or In Review), one To Do;
+   - one issue in a project your **second, non-admin test user** cannot browse (use a permission scheme or issue security), to show the private case.
 3. Open the project, choose **ShipCheck** in the project sidebar. The first time, Jira shows an **Allow access** screen because the app reads as you (`asUser`); accept it **[APPROVAL]**.
-4. Paste the sample from `docs/DEMO_SCRIPT.md` (with your real keys), select **Check claims**, and confirm:
+4. Paste the text from `docs/DEMO_SCRIPT.md` section 2 with your keys filled in, select **Check claims**, and confirm:
    - all-done line -> linked work complete
    - mixed or In Progress line -> open work
    - no-key, missing-key and private-key lines -> needs review, issue shown as "Not found or no access"
    - issue links open the right issues
-5. Move NWN-3 to Done, select **Refresh statuses**, confirm the line changes.
+5. Move the In Progress issue to Done, select **Refresh statuses**, confirm the line changes.
 6. Check **Draft for human review** copies cleanly.
 
 ## 7. Deploy to production **[AUTH] [APPROVAL]**
@@ -117,7 +117,7 @@ Do this with a site that is not your development install, so you see what a judg
 
 ## 10. Demo video and Devpost submission **[AUTH] [APPROVAL]**
 
-1. Record per `docs/DEMO_SCRIPT.md` (under 5 minutes; plan is about 2). Use only fictional issues, no third-party music.
+1. Record per `docs/DEMO_SCRIPT.md` (under 5 minutes; plan is about 2) using your own dev-site issues, with no third-party music.
 2. Upload to YouTube as **Public** **[AUTH]**.
 3. Fill in Devpost: text from `docs/SUBMISSION.md`, YouTube link, installation link, category **Apps for Business Teams**, testing instructions. Submit before **Dec 22, 12:00 PM PT / 2:00 PM CT** **[AUTH] [APPROVAL]**.
 

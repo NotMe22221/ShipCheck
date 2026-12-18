@@ -3,7 +3,7 @@ import type { ParsedLine } from '../shared/types';
 /** Jira issue key: project key (letter, then letters/digits/underscore) + "-" + number. */
 export const ISSUE_KEY_PATTERN = /^[A-Z][A-Z0-9_]+-[1-9][0-9]*$/;
 
-/** Bracketed groups, e.g. "[ABC-1]" or "[ABC-1, XYZ-22]". Markdown links "[text](url)" are skipped. */
+/** Bracketed groups holding one or more keys, separated by commas, semicolons or spaces. Markdown links "[text](url)" are skipped. */
 const BRACKET_GROUP = /\[([^\[\]]*)\](?!\()/g;
 
 /** Leading list markers: "-", "*", "+", "•", "1.", "1)". */

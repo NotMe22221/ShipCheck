@@ -4,6 +4,7 @@ import ForgeReconciler, {
   Button,
   ButtonGroup,
   DynamicTable,
+  EmptyState,
   Heading,
   Inline,
   Link,
@@ -17,11 +18,8 @@ import ForgeReconciler, {
 import { invoke } from '@forge/bridge';
 import type { CheckReport, ClaimLabel, ClassifiedLine, LinkedIssueView } from '../shared/types';
 
-const PLACEHOLDER = [
-  'One claim per line, Jira keys in brackets. For example:',
-  'Export dashboards to PDF [ABC-101]',
-  'Faster search across all projects [ABC-102, ABC-108]',
-].join('\n');
+// A format hint only: the app ships with no prefilled claims or issue keys.
+const PLACEHOLDER = 'One claim per line, Jira keys in [brackets]';
 
 const LABEL_APPEARANCE: Record<ClaimLabel, 'success' | 'moved' | 'removed'> = {
   'linked work complete': 'success',
@@ -144,7 +142,18 @@ const App = () => {
         </SectionMessage>
       )}
 
-      {report && (
+      {!report && !error && (
+        <EmptyState
+          header="No claims checked yet"
+          description="Paste your release notes above and select Check claims. Results use the live status of issues you can see in Jira."
+        />
+      )}
+
+      {report && report.lines.length === 0 && (
+        <EmptyState header="Nothing to check" description="The text had no non-empty lines. Paste at least one claim." />
+      )}
+
+      {report && report.lines.length > 0 && (
         <Stack space="space.200">
           <Inline space="space.200" alignBlock="center">
             <Lozenge appearance="success">{`linked work complete: ${report.counts['linked work complete']}`}</Lozenge>

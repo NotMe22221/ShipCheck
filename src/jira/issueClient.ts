@@ -75,6 +75,14 @@ async function fetchChunk(
   }
 
   if (!response.ok) {
+    // A 400 may be caused by one bad key. Split the batch so the other keys still get
+    // checked. With one bad key this costs about 2*log2(n) extra calls.
+    if (response.status === 400 && chunk.length > 1) {
+      const mid = Math.ceil(chunk.length / 2);
+      const left = await fetchChunk(chunk.slice(0, mid), request, options);
+      const right = await fetchChunk(chunk.slice(mid), request, options);
+      return new Map([...left, ...right]);
+    }
     return fail(describeHttpError(response.status));
   }
 

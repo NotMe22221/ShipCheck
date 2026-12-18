@@ -1,40 +1,47 @@
 # ShipCheck: two-minute YouTube demo outline
 
-All names, projects and issues are fictional: project **Northwind Notes (NWN)**, product "Northwind". No real company data, no third-party trademarks besides Atlassian/Jira as the platform, no copyrighted music (silence or royalty-free you have rights to).
+Record with **your own issues on your own development site**. Do not invent issues, customers or numbers for the video; the blanks below are for real keys you create on the dev site. Fill every `____` before recording.
 
-Before recording, create these issues on your dev site (adjust numbers to what Jira assigns):
+Use no third-party music unless you have the rights, and keep personal info (email, other tabs, bookmarks) off screen.
 
-| Key | Summary | Status |
-|---|---|---|
-| NWN-101 | Export dashboards to PDF | Done |
-| NWN-102 | Search index rebuild | Done |
-| NWN-108 | Search ranking tweaks | In Review |
-| NWN-115 | Dark mode for mobile | To Do |
-| NWN-120 | SSO for guest users | Done |
-| NWN-130 | Enterprise pricing page | Done, but in a project the demo user cannot browse |
+## 1. Prepare issues on your dev site
 
-Paste text:
+Create these in a project on your dev site (any names you like; describe real work you might plausibly ship). Write the keys Jira assigns in the blanks.
+
+| Role in the demo | Your issue key | Summary you used | Status to set |
+|---|---|---|---|
+| Finished work | `____` | ____ | Done |
+| Second finished work | `____` | ____ | Done |
+| Work still in review | `____` | ____ | In Progress / In Review |
+| Work not started | `____` | ____ | To Do |
+| Issue the demo user **cannot** see | `____` | ____ | Done, in a project or security level the demo user can't browse |
+| Key that does not exist | `____` | (none) | pick a number above your highest issue |
+
+## 2. Text to paste (fill in your keys and claims)
+
 ```
-- Export any dashboard to PDF [NWN-101]
-- Search is faster and smarter [NWN-102, NWN-108]
-- Dark mode arrives on mobile [NWN-115]
-- Guest users can sign in with SSO [NWN-120] [nwn-120]
-- New pricing page for enterprise [NWN-130]
-- Improved onboarding emails
-- Offline mode [NWN-999]
+- ________________________________ [____]
+- ________________________________ [____, ____]
+- ________________________________ [____]
+- ________________________________ [____] [____]
+- ________________________________ [____]
+- ________________________________
+- ________________________________ [____]
 ```
 
-## Shot list (about 2:00)
+Line by line, that's: the finished issue; the second finished issue plus the in-review one; the not-started one; the same finished key written twice (once lower-case); the hidden issue; a claim with no key; the key that does not exist.
 
-| Time | Screen | Voiceover (say it in your own words) |
+## 3. Shot list (about 2:00)
+
+| Time | Screen | Say (in your own words) |
 |---|---|---|
-| 0:00-0:15 | Title card: "ShipCheck: check launch claims against Jira" | "Marketing writes release notes from memory and roadmaps. Sometimes a claim goes out for work that isn't finished. ShipCheck checks every claim against live Jira status before it's published." |
-| 0:15-0:30 | Jira project NWN, click ShipCheck in the sidebar | "It's a Forge app on a Jira project page. It's read-only and it reads Jira as you, so it only sees issues you can see." |
-| 0:30-0:45 | Paste the text, click Check claims | "One claim per line, Jira keys in brackets. Click Check claims." |
-| 0:45-1:15 | Results table; hover each row | "PDF export: its issue is Done, so linked work complete. Search: one issue is still in review, so open work. Dark mode: To Do. The SSO line lists the same key twice; it's counted once. The pricing line links an issue I can't see, and Offline mode links a key that doesn't exist. Both are needs review. ShipCheck never treats unknown as done, and it doesn't reveal whether a private issue exists. The onboarding line has no key at all, so it needs review too." |
-| 1:15-1:25 | Point at the "Done is not deployed" message | "Done in Jira isn't the same as shipped, so ShipCheck never says deployed. It tells you to confirm availability." |
-| 1:25-1:45 | Switch tab, move NWN-108 to Done, come back, click Refresh statuses | "When engineering finishes the work, I refresh. The search claim flips to linked work complete." |
-| 1:45-1:55 | Scroll to Draft for human review, select and copy | "Then I copy a draft, grouped into confirm, hold and needs review, into our review doc." |
-| 1:55-2:05 | Closing card: "Read-only, one scope, no external AI. Built on Forge." | "ShipCheck: confident launches, backed by what Jira actually says." |
+| 0:00-0:15 | Title card: "ShipCheck" plus one line on what it does | The problem: release notes get written from memory and roadmaps, and sometimes claim work that isn't finished. ShipCheck checks each claim against live Jira status before anyone publishes it. |
+| 0:15-0:30 | Your Jira project, then ShipCheck in the project sidebar (show the empty state) | It's a Forge app on a Jira project page. It's read-only and reads Jira as you, so it only sees issues you can see. |
+| 0:30-0:45 | Paste your text, select **Check claims** | One claim per line, Jira keys in brackets. |
+| 0:45-1:15 | Results table, row by row | Finished claim: linked work complete. Mixed claim: open work, and it names the issue that's still in review. Not-started claim: open work. Duplicate key: counted once. Hidden issue and missing key: both needs review, both shown as "Not found or no access", so the app doesn't reveal whether a private issue exists. The claim with no key: needs review. |
+| 1:15-1:25 | The "Done is not deployed" message | Done in Jira isn't the same as released, so ShipCheck never says deployed. |
+| 1:25-1:45 | In another tab move `____` (the in-review issue) to Done, come back, select **Refresh statuses** | The mixed claim flips to linked work complete. |
+| 1:45-1:55 | Draft for human review: select all and copy | The draft is grouped into confirm, hold and needs review, ready for a human to check. |
+| 1:55-2:05 | Closing card | Read-only, one scope, no external AI, built on Forge. |
 
-Tips: record at 1080p, zoom the browser to 125%, hide bookmarks and any personal info, and keep the video under 5 minutes (judges need not watch past 5).
+Before uploading, watch it once and check that every result on screen matches what you say. Keep it under 5 minutes; upload to YouTube as **Public**.

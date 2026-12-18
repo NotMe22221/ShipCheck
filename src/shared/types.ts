@@ -6,7 +6,7 @@ export interface ParsedLine {
   lineNumber: number;
   /** The original line, trimmed. */
   raw: string;
-  /** The claim text with bullet markers and [KEY-1] references removed. */
+  /** The claim text with bullet markers and bracketed Jira key references removed. */
   claim: string;
   /** Unique, upper-cased Jira keys referenced in brackets, in first-seen order. */
   keys: string[];

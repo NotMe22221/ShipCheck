@@ -22,6 +22,25 @@ describe('production guard', () => {
     }
   });
 
+  it('src and manifest contain no Jira-key-shaped sample data', () => {
+    // Shipped code must not carry sample claims or placeholder keys such as "ABC-123".
+    const keyShaped = /\b[A-Z][A-Z0-9_]+-[0-9]+\b/;
+    for (const file of [...srcFiles, join(root, 'manifest.yml')]) {
+      expect(readFileSync(file, 'utf8'), file).not.toMatch(keyShaped);
+    }
+  });
+
+  it('src contains no sample, demo or fictional wording', () => {
+    for (const file of srcFiles) {
+      expect(readFileSync(file, 'utf8'), file).not.toMatch(/\b(sample|demo|fictional|lorem|for example)\b/i);
+    }
+  });
+
+  it('the input placeholder is a format hint, not a fake claim', () => {
+    const ui = readFileSync(join(root, 'src', 'frontend', 'index.tsx'), 'utf8');
+    expect(ui).toContain("const PLACEHOLDER = 'One claim per line, Jira keys in [brackets]';");
+  });
+
   it('the resolver reads Jira only as the current user', () => {
     const text = readFileSync(join(root, 'src', 'index.ts'), 'utf8');
     expect(text).toContain('api.asUser()');

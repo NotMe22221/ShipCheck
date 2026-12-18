@@ -9,7 +9,7 @@
 **Source code:** https://github.com/NotMe22221/ShipCheck
 
 ## Inspiration
-Marketing teams publish release notes and launch posts from roadmaps and memory. When a claim covers work that's still in review, someone has to correct public copy later. The information to prevent that is already in Jira; it just isn't in front of the marketer.
+Release notes and launch posts are often drafted from roadmaps and memory. If a claim covers work that's still in review, public copy may have to be corrected later. The information to prevent that is already in Jira; it just isn't in front of the marketer.
 
 ## What it does
 ShipCheck is a Jira project page. A marketer pastes release notes, one claim per line, with Jira keys in brackets. ShipCheck reads each linked issue's current status as that user and labels every line:
@@ -38,13 +38,13 @@ Paste from Confluence pages, fixVersion awareness, and a Rovo action that runs t
 1. Install with the installation link on a Jira Cloud site where you are admin.
 2. Open any Jira project and choose **ShipCheck** in the project sidebar. Accept **Allow access** (the app reads Jira as you).
 3. Create two or three issues and move one to Done and one to In Progress (or use existing issues).
-4. Paste lines like:
+4. Paste four lines in this format, using keys from your own site, and select **Check claims**:
    ```
-   Feature A is live [KEY-1]
-   Feature B is faster [KEY-1, KEY-2]
-   Feature C [KEY-99999]
-   Feature D with no key
+   <any claim> [<key of an issue in Done>]
+   <any claim> [<key of an issue in Done>, <key of an issue In Progress>]
+   <any claim> [<a key that does not exist on your site>]
+   <any claim with no key>
    ```
-   using your own issue keys, and select **Check claims**.
+   Expected: linked work complete, open work, needs review, needs review.
 5. Move an issue to Done in another tab and select **Refresh statuses**.
 No configuration, external accounts or integrations are needed.

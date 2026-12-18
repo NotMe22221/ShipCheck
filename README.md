@@ -8,17 +8,18 @@ Source: https://github.com/NotMe22221/ShipCheck
 
 ## The problem
 
-Marketers write release notes and launch posts from roadmaps, Slack threads and memory. Claims go out for features that are still in review, or were descoped. Engineers then have to correct public copy after the fact.
+Release notes and launch posts are often drafted from roadmaps, chat threads and memory. A claim can go out for work that is still in review or was descoped, and then public copy has to be corrected. The status that would have caught it is already in Jira, just not in front of the person writing.
 
 ## What ShipCheck does
 
 1. A marketer opens **ShipCheck** from the Jira project sidebar.
 2. They paste release notes, one claim per line, with Jira keys in brackets:
    ```
-   - Export any dashboard to PDF [NWN-101]
-   - Search is faster and smarter [NWN-102, NWN-108]
-   - Improved onboarding emails
+   - <claim text> [<issue key>]
+   - <claim text> [<issue key>, <issue key>]
+   - <claim text with no key>
    ```
+   The input box shows only a format hint; the app ships with no prefilled claims or keys.
 3. ShipCheck reads the **current** status of every linked issue **as that user**, and labels each line:
 
 | Label | When |
@@ -38,7 +39,7 @@ ShipCheck never says a feature is *deployed* or *released*. "Done" in Jira only 
 - **Read-only.** One scope: `read:jira-work`. The app never creates, edits or transitions issues.
 - **Current user only.** All Jira calls use `api.asUser()`, so Jira applies the user's own Browse Projects and issue-security permissions. A private issue looks exactly like a missing one ("Not found or no access"), so ShipCheck does not reveal that it exists.
 - **No external services, no AI API.** No egress permissions; nothing leaves Atlassian. Classification is deterministic rules, tested.
-- **No demo data in production.** Fictional fixtures live only in `test/fixtures/`; `test/productionGuard.test.ts` fails the build if `src/` imports them.
+- **No demo data in the app.** It starts with an empty state and a format hint. Fictional fixtures live only in `test/fixtures/` for automated tests; `test/productionGuard.test.ts` fails if `src/` imports them or if `src/` or `manifest.yml` contains key-shaped sample data or demo wording.
 
 ## How it works
 
@@ -46,7 +47,7 @@ ShipCheck never says a feature is *deployed* or *released*. "Done" in Jira only 
 src/
   index.ts                 Forge resolver: checkReleaseNotes -> api.asUser().requestJira(bulkfetch)
   frontend/index.tsx       UI Kit project page (TextArea, DynamicTable, Lozenge, Link, buttons)
-  core/parser.ts           One claim per line, [KEY-1, KEY-2] references, de-duplication, limits
+  core/parser.ts           One claim per line, bracketed key references, de-duplication, limits
   core/classifier.ts       The three labels and their reasons
   core/draft.ts            Copyable draft for human review
   core/checkReleaseNotes.ts  parse -> fetch -> classify -> draft (Jira call injected)
@@ -55,7 +56,7 @@ test/                      Vitest suites + fictional fixture (fakeJira.ts)
 manifest.yml               jira:projectPage + function, scope read:jira-work, runtime nodejs24.x
 ```
 
-Jira API: `POST /rest/api/3/issue/bulkfetch` with `fields: ["summary","status"]` (up to 100 keys per call, classic scope `read:jira-work`). Keys Jira does not return become "unavailable"; HTTP errors, rate limits and network failures become "error". Both classify as *needs review*.
+Jira API: `POST /rest/api/3/issue/bulkfetch` with `fields: ["summary","status"]` (up to 100 keys per call, classic scope `read:jira-work`). Keys Jira does not return become "unavailable"; HTTP errors, rate limits and network failures become "error". Both classify as *needs review*. If Jira rejects a batch with 400, ShipCheck splits it in halves so one bad key cannot hide the status of the others.
 
 ## Run locally
 
@@ -68,7 +69,7 @@ npm run check      # all three
 forge lint         # full Forge lint; needs the Forge CLI and Node 22.23.4+/24.22.1+
 ```
 
-Deploying and installing need an Atlassian account: see [docs/SETUP.md](docs/SETUP.md). Demo video plan: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). Devpost text draft: [docs/SUBMISSION.md](docs/SUBMISSION.md).
+Deploying and installing need an Atlassian account: see [docs/SETUP.md](docs/SETUP.md). Demo video plan: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). Devpost text draft: [docs/SUBMISSION.md](docs/SUBMISSION.md). Rules checklist: [docs/SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md). How the core works: [docs/KEY_FUNCTIONS.md](docs/KEY_FUNCTIONS.md).
 
 ## Limits
 

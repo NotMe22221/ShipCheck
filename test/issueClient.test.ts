@@ -60,6 +60,23 @@ describe('fetchIssueStatuses', () => {
     }
   });
 
+  it('splits a batch rejected with 400 so one bad key does not hide the rest', async () => {
+    const base = createFakeJira();
+    const calls: string[][] = [];
+    const request = async (body: string) => {
+      const keys = (JSON.parse(body) as { issueIdsOrKeys: string[] }).issueIdsOrKeys;
+      calls.push(keys);
+      if (keys.includes('BAD-1')) return { ok: false, status: 400, json: async () => ({}) };
+      return base(body);
+    };
+    const res = await fetchIssueStatuses(['NWN-101', 'BAD-1', 'NWN-108', 'NWN-115'], request);
+    expect(res.get('NWN-101')).toMatchObject({ state: 'found', statusCategory: 'done' });
+    expect(res.get('NWN-108')).toMatchObject({ state: 'found' });
+    expect(res.get('NWN-115')).toMatchObject({ state: 'found' });
+    expect(res.get('BAD-1')).toMatchObject({ state: 'error' });
+    expect(calls.length).toBeLessThanOrEqual(5);
+  });
+
   it('turns a thrown network error into error lookups', async () => {
     const res = await fetchIssueStatuses(['NWN-101'], createFakeJira({ throwError: 'socket hang up' }));
     expect(res.get('NWN-101')).toMatchObject({ state: 'error' });

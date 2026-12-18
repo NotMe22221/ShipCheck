@@ -1,4 +1,4 @@
-// TEST-ONLY fixture. Fictional issues for unit tests and the demo script.
+// TEST-ONLY fixture. Fictional issues for automated unit tests only.
 // Never imported from src/ (enforced by test/productionGuard.test.ts).
 import type { BulkFetchRequester, JiraResponseLike } from '../../src/jira/issueClient';
 
