@@ -2,9 +2,17 @@
 
 **Check release-note claims against live Jira status before marketing publishes them.**
 
-Codegeist 2026 entry, category **Apps for Business Teams**. Built on Atlassian Forge (UI Kit, TypeScript) as a Jira project page.
+Paste release notes with Jira keys in brackets. ShipCheck reads each linked issue's current status, as you, and labels every claim **linked work complete**, **open work** or **needs review**, with links, reasons and a copyable draft for human review. Read-only, one Jira scope, no external services.
 
-Source: https://github.com/NotMe22221/ShipCheck
+Codegeist 2026 entry · **Apps for Business Teams** · Atlassian Forge (UI Kit, TypeScript) · Jira project page
+
+| | |
+|---|---|
+| Source | https://github.com/NotMe22221/ShipCheck |
+| Run the checks | `npm install` then `npm run check` (60 tests, typecheck, bundle, manifest) |
+| Install on Jira | [docs/SETUP.md](docs/SETUP.md) (deploy, install, judge installation link) |
+| How it works | [docs/KEY_FUNCTIONS.md](docs/KEY_FUNCTIONS.md) |
+<!-- After recording: add a row "Demo video | <YouTube link>" and a screenshot of the real app (docs/screenshot.png) below this table. -->
 
 ## The problem
 
@@ -50,6 +58,7 @@ src/
   core/parser.ts           One claim per line, bracketed key references, de-duplication, limits
   core/classifier.ts       The three labels and their reasons
   core/draft.ts            Copyable draft for human review
+  core/verdict.ts          One-line headline above the results (hold / check / all complete)
   core/checkReleaseNotes.ts  parse -> fetch -> classify -> draft (Jira call injected)
   jira/issueClient.ts      POST /rest/api/3/issue/bulkfetch in chunks of 100; errors -> unknown
 test/                      Vitest suites + fictional fixture (fakeJira.ts)
@@ -62,7 +71,7 @@ Jira API: `POST /rest/api/3/issue/bulkfetch` with `fields: ["summary","status"]`
 
 ```powershell
 npm install
-npm test           # parser, classifier, Jira client, end-to-end and production-guard tests
+npm test           # parser, classifier, verdict, Jira client, end-to-end and production-guard tests
 npm run build      # TypeScript typecheck + esbuild bundle check of resolver and frontend
 npm run lint:manifest  # validates manifest.yml with Atlassian's @forge/manifest schema package
 npm run check      # all three

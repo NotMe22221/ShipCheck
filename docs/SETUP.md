@@ -12,7 +12,7 @@ Deadline: **Tue Dec 22, 2026, 12:00 PM Pacific = 2:00 PM Central.** Leave at lea
   npm install
   npm run check
   ```
-  (`check` = 55 unit tests + typecheck + bundle check + manifest schema validation.)
+  (`check` = 60 unit tests + typecheck + bundle check + manifest schema validation.)
 - Install the Forge CLI globally (no auth needed to install):
   ```powershell
   npm install -g @forge/cli
@@ -28,11 +28,15 @@ Deadline: **Tue Dec 22, 2026, 12:00 PM Pacific = 2:00 PM Central.** Leave at lea
 
 ## 2. Developer site **[AUTH]**
 
-You need a Jira Cloud site where you are an admin. Either:
-- Get a free Cloud Developer site at http://go.atlassian.com/cloud-dev, or
-- Use `forge install --demo-site` later (the Forge docs say a demo site lasts 90 days by default).
+You need a Jira Cloud site where you are an admin. **Recommended by the Codegeist organizers:** the free, pre-configured Codegeist development site (Jira, Confluence, Rovo; active 90 days). After `forge login` in step 3, run:
+```powershell
+forge site provision
+```
+It prints the site name, URL and expiry when ready (Ctrl+C is safe; run it again to see the status). You can have one provisioned site at a time. Source: https://codegeist2026.devpost.com/resources
 
-Write the site URL down, e.g. `your-site.atlassian.net`.
+The provisioned site comes with Atlassian's seeded demo data. For the ShipCheck video, use only issues **you** create (see `video/SCRIPT.md`).
+
+Alternatives: a Cloud Developer site from http://go.atlassian.com/cloud-dev. Write the site URL down, e.g. `your-site.atlassian.net`.
 
 ## 3. API token and Forge login **[AUTH]**
 
@@ -61,6 +65,11 @@ Fix anything it reports before deploying.
 ```powershell
 forge deploy
 ```
+On the provisioned Codegeist site (organizers' instructions):
+```powershell
+forge install --demo-site
+```
+Or on another site:
 ```powershell
 forge install --site your-site.atlassian.net --product jira
 ```
@@ -117,9 +126,9 @@ Do this with a site that is not your development install, so you see what a judg
 
 ## 10. Demo video and Devpost submission **[AUTH] [APPROVAL]**
 
-1. Record per `docs/DEMO_SCRIPT.md` (under 5 minutes; plan is about 2) using your own dev-site issues, with no third-party music.
+1. Record the Jira footage and finish the video per `video/README.md` (under 5 minutes; the cut is about 2), using your own dev-site issues and no third-party music.
 2. Upload to YouTube as **Public** **[AUTH]**.
-3. Fill in Devpost: text from `docs/SUBMISSION.md`, YouTube link, installation link, category **Apps for Business Teams**, testing instructions. Submit before **Dec 22, 12:00 PM PT / 2:00 PM CT** **[AUTH] [APPROVAL]**.
+3. Fill in Devpost: text from `docs/SUBMISSION.md`, YouTube link, installation link, **App ID** (the `app.id` in `manifest.yml` after `forge register`, also shown in the developer console), category **Apps for Business Teams** with a short explanation, testing instructions, project start date (2026-12-17), the Forge feedback, AI tools and survey questions, and the eligibility checkboxes. Submit before **Dec 22, 12:00 PM PT / 2:00 PM CT** **[AUTH] [APPROVAL]**.
 
 ## Summary: everything that needs authentication
 

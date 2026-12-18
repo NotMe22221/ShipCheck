@@ -1,6 +1,6 @@
 # Codegeist 2026 pre-submission checklist: ShipCheck
 
-Source: the official rules at https://codegeist2026.devpost.com/rules and the overview page, read 2026-12-17.
+Source: the official rules at https://codegeist2026.devpost.com/rules, the overview, resources and updates pages (including the organizers' submission checklist update), read 2026-12-17.
 Deadline: **Tue Dec 22, 2026, 12:00 PM Pacific = 2:00 PM Central** (end of the Submission Period).
 
 Status key: ✅ done and verified here · ⬜ yours to do (needs sign-in or approval) · ⚠️ done but not verifiable without a Jira site
@@ -34,19 +34,21 @@ Status key: ✅ done and verified here · ⬜ yours to do (needs sign-in or appr
 | Demo video under 5 minutes showing the app working | Record from `docs/DEMO_SCRIPT.md` with your real dev-site issues | ⬜ |
 | Video public on YouTube, link in the form | YouTube link set to Public | ⬜ |
 | No third-party trademarks, copyrighted music or material without permission in the video | Follow DEMO_SCRIPT.md: no music unless licensed, no other brands on screen | ⬜ |
+| App ID from the Developer Console in the form (organizers' Dec 15 checklist update) | `app.id` in `manifest.yml` after `forge register` | ⬜ |
 | Installation link for judges and the review team | Link from the developer console, tested on a second site (SETUP.md step 9) | ⬜ |
 | All instructions needed to get the app working in a judge's environment | "Testing instructions for judges" in `docs/SUBMISSION.md` (no configuration needed) | ✅ |
 | Text description of features and functionality | `docs/SUBMISSION.md` "What it does" | ✅ (draft) |
 | Explain how the project meets the main technology requirement | `docs/SUBMISSION.md` "How it meets the technology requirement" | ✅ (draft) |
 | Select category (and any bonus prizes, with write-up) | Apps for Business Teams; no bonus prize claimed | ⬜ (select in form) |
 | English materials | All docs and UI text in English | ✅ |
+| Every required form field: project start date, Forge feedback, AI tools and survey questions, eligibility checkboxes (organizers' checklist update) | Devpost form | ⬜ |
 | Submission form completed during the Submission Period | Devpost form submitted before Dec 22, 12:00 PM PT | ⬜ |
 
 ## Local quality gates (run 2026-12-17)
 
 | Check | Command | Result |
 |---|---|---|
-| Unit tests (parser, classifier, Jira client, end to end, production guard) | `npm test` | ✅ 55/55 pass |
+| Unit tests (parser, classifier, verdict, Jira client, end to end, production guard) | `npm test` | ✅ 60/60 pass |
 | TypeScript typecheck against the real Forge types | `npm run typecheck` | ✅ |
 | Bundle check of resolver and UI Kit frontend | `npm run bundle` | ✅ |
 | Manifest schema validation (`@forge/manifest`) | `npm run lint:manifest` | ✅ |
