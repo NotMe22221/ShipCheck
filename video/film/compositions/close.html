@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #F4F6FB; }
+    #close-bg { position: absolute; inset: 0; background: #0B1020; }
+    #close-stack { position: absolute; left: 240px; top: 0; bottom: 0; width: 1440px; display: flex; flex-direction: column; justify-content: center; gap: 44px; }
+    #close-name { font-size: 110px; font-weight: 900; letter-spacing: -0.03em; }
+    #close-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .close-fact { border-top: 4px solid #3FB27F; padding-top: 18px; }
+    .close-k { font-size: 34px; font-weight: 700; }
+    .close-v { font-size: 28px; color: #8B9BB4; font-family: 'JetBrains Mono', monospace; margin-top: 8px; }
+    #close-line { font-size: 40px; color: #C9D2E3; }
+    #close-foot { display: flex; justify-content: space-between; font-size: 28px; color: #8B9BB4; font-family: 'JetBrains Mono', monospace; }
+  </style>
+  <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
+    <div id="close-bg"></div>
+    <div id="close-stack" data-hold>
+      <div id="close-name">ShipCheck</div>
+      <div id="close-grid">
+        <div class="close-fact" id="close-f1"><div class="close-k">Forge UI Kit</div><div class="close-v">Jira project page</div></div>
+        <div class="close-fact" id="close-f2"><div class="close-k">Reads as the user</div><div class="close-v">api.asUser() · bulkfetch</div></div>
+        <div class="close-fact" id="close-f3"><div class="close-k">One scope</div><div class="close-v">read:jira-work</div></div>
+        <div class="close-fact" id="close-f4"><div class="close-k">Tested</div><div class="close-v">60 unit tests</div></div>
+      </div>
+      <div id="close-line">No external services. No AI inside the app. Never treats Done as deployed.</div>
+      <div id="close-foot"><span id="close-repo">github.com/NotMe22221/ShipCheck</span><span id="close-ai">Narration: AI voice (ElevenLabs)</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#close-name", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+    tl.fromTo("#close-f1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.5);
+    tl.fromTo("#close-f2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.75);
+    tl.fromTo("#close-f3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1);
+    tl.fromTo("#close-f4", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.25);
+    tl.fromTo("#close-line", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 3.9);
+    tl.fromTo("#close-foot", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 5.4);
+    window.__timelines["close"] = tl;
+  </script>
+</template>

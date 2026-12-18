@@ -1,0 +1,119 @@
+1
+00:00:00,550 --> 00:00:03,450
+This claim is about to go into the release notes.
+
+2
+00:00:03,450 --> 00:00:06,290
+Jira says the work behind it is still in review.
+
+3
+00:00:06,280 --> 00:00:09,240
+ShipCheck catches that before anyone publishes it.
+
+4
+00:00:10,750 --> 00:00:13,880
+ShipCheck is a Forge app on a Jira project page.
+
+5
+00:00:13,880 --> 00:00:17,460
+It checks release-note claims against live Jira status.
+
+6
+00:00:18,850 --> 00:00:22,070
+Paste your release notes, one claim per line,
+
+7
+00:00:22,070 --> 00:00:24,000
+with Jira keys in brackets.
+
+8
+00:00:24,010 --> 00:00:25,800
+Then select Check claims.
+
+9
+00:00:27,050 --> 00:00:29,420
+The headline tells you what to hold.
+
+10
+00:00:29,420 --> 00:00:31,860
+Every claim gets one of three labels.
+
+11
+00:00:31,860 --> 00:00:34,830
+Linked work complete means every linked issue
+
+12
+00:00:34,830 --> 00:00:36,150
+is in a Done status.
+
+13
+00:00:36,150 --> 00:00:39,450
+Open work means at least one issue isn't done yet,
+
+14
+00:00:39,440 --> 00:00:40,960
+and ShipCheck names it.
+
+15
+00:00:42,250 --> 00:00:45,140
+Needs review covers a claim with no key,
+
+16
+00:00:45,140 --> 00:00:48,900
+a key that doesn't exist, or an issue you can't see.
+
+17
+00:00:48,900 --> 00:00:51,280
+Unknown is never counted as done.
+
+18
+00:00:52,450 --> 00:00:55,930
+ShipCheck reads Jira as you, with one read-only scope.
+
+19
+00:00:55,930 --> 00:00:59,090
+A private issue looks exactly like a missing one,
+
+20
+00:00:59,090 --> 00:01:01,800
+so it never reveals that the issue exists.
+
+21
+00:01:03,050 --> 00:01:05,000
+It never says deployed, either.
+
+22
+00:01:05,000 --> 00:01:07,510
+Done in Jira isn't the same as released,
+
+23
+00:01:07,510 --> 00:01:10,960
+so ShipCheck reminds you to confirm before you publish.
+
+24
+00:01:12,250 --> 00:01:15,020
+When the work moves, select Refresh statuses,
+
+25
+00:01:15,020 --> 00:01:17,600
+and the claim updates from live Jira data.
+
+26
+00:01:20,450 --> 00:01:23,180
+Finally, copy the draft for human review.
+
+27
+00:01:23,180 --> 00:01:26,650
+It's grouped into claims to confirm, claims to hold,
+
+28
+00:01:26,650 --> 00:01:28,520
+and claims that need review.
+
+29
+00:01:30,050 --> 00:01:34,720
+ShipCheck. Built on Forge with UI Kit and the Jira REST API.
+
+30
+00:01:34,720 --> 00:01:39,240
+Read-only, no external services, and no AI inside the app.

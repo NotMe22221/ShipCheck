@@ -34,6 +34,12 @@ Being honest about uncertainty: a private issue and a missing issue must look th
 ## What's next
 Paste from Confluence pages, fixVersion awareness, and a Rovo action that runs the same check from chat.
 
+## Demo video
+<YouTube link>. The narration is an AI voice generated with ElevenLabs. The footage is a screen recording of ShipCheck running on our Jira development site, with issues we created for the demo.
+
+## AI disclosure
+Built with help from Claude (Anthropic) in Claude Code; see `AI_USE_LOG.md` in the repo. Demo narration: ElevenLabs AI voice. ShipCheck itself uses no AI at runtime.
+
 ## Testing instructions for judges
 1. Install with the installation link on a Jira Cloud site where you are admin.
 2. Open any Jira project and choose **ShipCheck** in the project sidebar. Accept **Allow access** (the app reads Jira as you).

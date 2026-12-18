@@ -1,6 +1,6 @@
 # AI use log
 
-ShipCheck was built with help from Claude (Anthropic) in Claude Code. The app itself uses no AI at runtime.
+ShipCheck was built with help from Claude (Anthropic) in Claude Code. The app itself uses no AI at runtime. The demo video's narration is an AI voice from ElevenLabs (details below).
 
 | Date | What the AI did | What the human does |
 |---|---|---|
@@ -13,5 +13,7 @@ ShipCheck was built with help from Claude (Anthropic) in Claude Code. The app it
 | 2026-12-17 | Rewrote the demo outline and setup steps to use the user's own dev-site issues, with blanks to fill in. Fixed misleading judge example ("is live"). Softened problem-statement wording that asserted unmeasured facts. | Fill the blanks with real keys before recording. |
 | 2026-12-17 | Pre-submission review: rules checklist (`docs/SUBMISSION_CHECKLIST.md`), secrets and asset scan of files and git history, public repo check. Added 400 batch splitting in the Jira client with a test. Wrote `docs/KEY_FUNCTIONS.md`. 55 tests, typecheck, bundle check and manifest validation pass. | Resolve the flags in the checklist. |
 | 2026-12-17 | At the user's request, upgraded system Node from 24.18.1 to 24.24.0 with the official nodejs.org MSI (SHA-256 and OpenJS Foundation signature checked; user approved the admin prompt). Installed Forge CLI 16.2.0 globally and set its usage analytics to off. `forge lint` then stopped with NOT_LOGGED_IN: it needs `forge login`. | Run `forge login`, `forge register`, then `forge lint`. |
+| 2026-12-17 | Judging pass against the five Codegeist criteria (`docs/JUDGING_REVIEW.md`). UI changes: a verdict banner that says what to hold, an empty state with a label legend, field labels, a loading button, a retry action on errors, and issue summaries under each key. README first screen rewritten. 60 tests, typecheck, bundle and manifest checks pass. | Check the new UI on the dev site before recording. |
+| 2026-12-17 | Demo video: wrote `video/SCRIPT.md` (every line checked against the code) and generated the narration with the **ElevenLabs** connector: voice **"Andrew - Clear & Trustworthy"** (`WIi4Wzyjc860r5dZ3gjK`), model `eleven_v4`, ten lines, one take each, about 1,300 credits. No ElevenLabs music or sound effects. Built the edit in HyperFrames (title and closing cards, captions, label chips, footage slots) and `video/captions.srt`. No app footage was faked: every footage slot is a labelled placeholder until you record the real app. | Record the nine clips on your dev site, render, watch the full cut, and upload it yourself. Disclose the AI voice on YouTube and Devpost. |
 
 Design choices made with AI help and accepted by the human: read-only single scope; `asUser` only; unknown issues never count as done; private and missing issues reported identically; no "deployed" conclusion.

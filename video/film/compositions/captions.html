@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #F4F6FB; }
+    .cap { position: absolute; left: 0; right: 0; bottom: 130px; display: flex; justify-content: center; }
+    .cap-text { max-width: 1400px; padding: 12px 28px; border-radius: 12px; background: rgba(11, 16, 32, 0.72); font-size: 44px; font-weight: 700; line-height: 1.25; text-align: center; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div id="cap-01-1" class="clip cap" data-start="0.55" data-duration="2.9"><span id="cap-01-1-t" class="cap-text">This claim is about to go into the release notes.</span></div>
+    <div id="cap-01-2" class="clip cap" data-start="3.45" data-duration="2.84"><span id="cap-01-2-t" class="cap-text">Jira says the work behind it is still in review.</span></div>
+    <div id="cap-01-3" class="clip cap" data-start="6.28" data-duration="2.96"><span id="cap-01-3-t" class="cap-text">ShipCheck catches that before anyone publishes it.</span></div>
+    <div id="cap-02-1" class="clip cap" data-start="10.75" data-duration="3.13"><span id="cap-02-1-t" class="cap-text">ShipCheck is a Forge app on a Jira project page.</span></div>
+    <div id="cap-02-2" class="clip cap" data-start="13.88" data-duration="3.58"><span id="cap-02-2-t" class="cap-text">It checks release-note claims against live Jira status.</span></div>
+    <div id="cap-03-1" class="clip cap" data-start="18.85" data-duration="3.22"><span id="cap-03-1-t" class="cap-text">Paste your release notes, one claim per line,</span></div>
+    <div id="cap-03-2" class="clip cap" data-start="22.07" data-duration="1.93"><span id="cap-03-2-t" class="cap-text">with Jira keys in brackets.</span></div>
+    <div id="cap-03-3" class="clip cap" data-start="24.01" data-duration="1.79"><span id="cap-03-3-t" class="cap-text">Then select Check claims.</span></div>
+    <div id="cap-04-1" class="clip cap" data-start="27.05" data-duration="2.37"><span id="cap-04-1-t" class="cap-text">The headline tells you what to hold.</span></div>
+    <div id="cap-04-2" class="clip cap" data-start="29.42" data-duration="2.44"><span id="cap-04-2-t" class="cap-text">Every claim gets one of three labels.</span></div>
+    <div id="cap-04-3" class="clip cap" data-start="31.86" data-duration="2.97"><span id="cap-04-3-t" class="cap-text">Linked work complete means every linked issue</span></div>
+    <div id="cap-04-4" class="clip cap" data-start="34.83" data-duration="1.32"><span id="cap-04-4-t" class="cap-text">is in a Done status.</span></div>
+    <div id="cap-04-5" class="clip cap" data-start="36.15" data-duration="3.3"><span id="cap-04-5-t" class="cap-text">Open work means at least one issue isn't done yet,</span></div>
+    <div id="cap-04-6" class="clip cap" data-start="39.44" data-duration="1.52"><span id="cap-04-6-t" class="cap-text">and ShipCheck names it.</span></div>
+    <div id="cap-05-1" class="clip cap" data-start="42.25" data-duration="2.89"><span id="cap-05-1-t" class="cap-text">Needs review covers a claim with no key,</span></div>
+    <div id="cap-05-2" class="clip cap" data-start="45.14" data-duration="3.76"><span id="cap-05-2-t" class="cap-text">a key that doesn't exist, or an issue you can't see.</span></div>
+    <div id="cap-05-3" class="clip cap" data-start="48.9" data-duration="2.38"><span id="cap-05-3-t" class="cap-text">Unknown is never counted as done.</span></div>
+    <div id="cap-06-1" class="clip cap" data-start="52.45" data-duration="3.48"><span id="cap-06-1-t" class="cap-text">ShipCheck reads Jira as you, with one read-only scope.</span></div>
+    <div id="cap-06-2" class="clip cap" data-start="55.93" data-duration="3.16"><span id="cap-06-2-t" class="cap-text">A private issue looks exactly like a missing one,</span></div>
+    <div id="cap-06-3" class="clip cap" data-start="59.09" data-duration="2.71"><span id="cap-06-3-t" class="cap-text">so it never reveals that the issue exists.</span></div>
+    <div id="cap-07-1" class="clip cap" data-start="63.05" data-duration="1.95"><span id="cap-07-1-t" class="cap-text">It never says deployed, either.</span></div>
+    <div id="cap-07-2" class="clip cap" data-start="65" data-duration="2.51"><span id="cap-07-2-t" class="cap-text">Done in Jira isn't the same as released,</span></div>
+    <div id="cap-07-3" class="clip cap" data-start="67.51" data-duration="3.45"><span id="cap-07-3-t" class="cap-text">so ShipCheck reminds you to confirm before you publish.</span></div>
+    <div id="cap-08-1" class="clip cap" data-start="72.25" data-duration="2.77"><span id="cap-08-1-t" class="cap-text">When the work moves, select Refresh statuses,</span></div>
+    <div id="cap-08-2" class="clip cap" data-start="75.02" data-duration="2.58"><span id="cap-08-2-t" class="cap-text">and the claim updates from live Jira data.</span></div>
+    <div id="cap-09-1" class="clip cap" data-start="80.45" data-duration="2.73"><span id="cap-09-1-t" class="cap-text">Finally, copy the draft for human review.</span></div>
+    <div id="cap-09-2" class="clip cap" data-start="83.18" data-duration="3.47"><span id="cap-09-2-t" class="cap-text">It's grouped into claims to confirm, claims to hold,</span></div>
+    <div id="cap-09-3" class="clip cap" data-start="86.65" data-duration="1.87"><span id="cap-09-3-t" class="cap-text">and claims that need review.</span></div>
+    <div id="cap-10-1" class="clip cap" data-start="90.05" data-duration="4.67"><span id="cap-10-1-t" class="cap-text">ShipCheck. Built on Forge with UI Kit and the Jira REST API.</span></div>
+    <div id="cap-10-2" class="clip cap" data-start="94.72" data-duration="4.52"><span id="cap-10-2-t" class="cap-text">Read-only, no external services, and no AI inside the app.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap-01-1-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.55);
+    tl.fromTo("#cap-01-2-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 3.45);
+    tl.fromTo("#cap-01-3-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 6.28);
+    tl.fromTo("#cap-02-1-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 10.75);
+    tl.fromTo("#cap-02-2-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 13.88);
+    tl.fromTo("#cap-03-1-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 18.85);
+    tl.fromTo("#cap-03-2-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 22.07);
+    tl.fromTo("#cap-03-3-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 24.01);
+    tl.fromTo("#cap-04-1-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 27.05);
+    tl.fromTo("#cap-04-2-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 29.42);
+    tl.fromTo("#cap-04-3-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 31.86);
+    tl.fromTo("#cap-04-4-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 34.83);
+    tl.fromTo("#cap-04-5-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 36.15);
+    tl.fromTo("#cap-04-6-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 39.44);
+    tl.fromTo("#cap-05-1-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 42.25);
+    tl.fromTo("#cap-05-2-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 45.14);
+    tl.fromTo("#cap-05-3-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 48.9);
+    tl.fromTo("#cap-06-1-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 52.45);
+    tl.fromTo("#cap-06-2-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 55.93);
+    tl.fromTo("#cap-06-3-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 59.09);
+    tl.fromTo("#cap-07-1-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 63.05);
+    tl.fromTo("#cap-07-2-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 65);
+    tl.fromTo("#cap-07-3-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 67.51);
+    tl.fromTo("#cap-08-1-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 72.25);
+    tl.fromTo("#cap-08-2-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 75.02);
+    tl.fromTo("#cap-09-1-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 80.45);
+    tl.fromTo("#cap-09-2-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 83.18);
+    tl.fromTo("#cap-09-3-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 86.65);
+    tl.fromTo("#cap-10-1-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 90.05);
+    tl.fromTo("#cap-10-2-t", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 94.72);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

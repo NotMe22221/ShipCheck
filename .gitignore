@@ -2,3 +2,9 @@ node_modules/
 .build-check/
 *.log
 .env
+# Video: large renders and recordings stay out of git
+*.mp4
+*.mov
+*.webm
+video/film/.hyperframes/
+video/film/renders/

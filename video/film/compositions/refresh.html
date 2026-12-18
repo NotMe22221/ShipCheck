@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #F4F6FB; }
+    #refresh-bg { position: absolute; inset: 0; background: #0B1020; }
+    #refresh-frame { position: absolute; left: 160px; top: 120px; width: 1600px; height: 840px; border: 3px dashed #3A4664; border-radius: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; }
+    #refresh-tag { font-family: 'JetBrains Mono', monospace; font-size: 34px; letter-spacing: 0.12em; color: #F5A524; }
+    #refresh-what { font-size: 46px; font-weight: 700; max-width: 1300px; line-height: 1.25; }
+    #refresh-file { font-family: 'JetBrains Mono', monospace; font-size: 30px; color: #8B9BB4; }
+    #refresh-warn { font-size: 28px; color: #8B9BB4; }
+  </style>
+  <div id="root" data-composition-id="refresh" data-width="1920" data-height="1080">
+    <div id="refresh-bg"></div>
+    <div id="refresh-frame" data-hold>
+      <div id="refresh-tag">FOOTAGE SLOT 08 · PLACEHOLDER</div>
+      <div id="refresh-what">Move the in-review issue to Done in another tab, return, click Refresh statuses; the row turns complete.</div>
+      <div id="refresh-file">assets/footage/08-refresh.mp4</div>
+      <div id="refresh-warn">Replace with a real recording from your dev site before you submit.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#refresh-tag", { opacity: 0.6 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0);
+    window.__timelines["refresh"] = tl;
+  </script>
+</template>

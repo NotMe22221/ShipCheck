@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #F4F6FB; }
+    .ov { position: absolute; right: 120px; width: 620px; padding: 22px 28px; border-radius: 16px; background: rgba(11, 16, 32, 0.88); border-left: 8px solid #8B9BB4; }
+    .ov.ok { border-left-color: #3FB27F; }
+    .ov.open { border-left-color: #F5A524; }
+    .ov-k { font-size: 34px; font-weight: 700; }
+    .ov-v { font-size: 28px; color: #C9D2E3; font-family: 'JetBrains Mono', monospace; margin-top: 6px; }
+  </style>
+  <div id="root" data-composition-id="overlays" data-width="1920" data-height="1080">
+    <div id="ov-complete" class="clip ov ok" data-start="31.86" data-duration="9.89" style="top: 110px"><div id="ov-complete-in"><div class="ov-k">Linked work complete</div><div class="ov-v">every linked issue is Done</div></div></div>
+    <div id="ov-open" class="clip ov open" data-start="36.15" data-duration="5.6" style="top: 250px"><div id="ov-open-in"><div class="ov-k">Open work</div><div class="ov-v">names the issue not done yet</div></div></div>
+    <div id="ov-review" class="clip ov rev" data-start="42.25" data-duration="9.7" style="top: 110px"><div id="ov-review-in"><div class="ov-k">Needs review</div><div class="ov-v">no key · missing · no access</div></div></div>
+    <div id="ov-scope" class="clip ov rev" data-start="52.45" data-duration="10.1" style="top: 110px"><div id="ov-scope-in"><div class="ov-k">Reads as you</div><div class="ov-v">api.asUser() · read:jira-work</div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ov-complete-in", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 31.86);
+    tl.fromTo("#ov-open-in", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 36.15);
+    tl.fromTo("#ov-review-in", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 42.25);
+    tl.fromTo("#ov-scope-in", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 52.45);
+    window.__timelines["overlays"] = tl;
+  </script>
+</template>

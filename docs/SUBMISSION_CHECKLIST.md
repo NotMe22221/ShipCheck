@@ -31,9 +31,10 @@ Status key: ✅ done and verified here · ⬜ yours to do (needs sign-in or appr
 
 | Rule requirement | Proof | Status |
 |---|---|---|
-| Demo video under 5 minutes showing the app working | Record from `docs/DEMO_SCRIPT.md` with your real dev-site issues | ⬜ |
+| Demo video under 5 minutes showing the app working | Edit is 1:42 with narration and captions in `video/`; the nine footage slots still need real recordings (`video/README.md`) | ⚠️ |
+| AI narration disclosed | ElevenLabs voice noted on the closing card, in `AI_USE_LOG.md` and in `docs/SUBMISSION.md`; also add it to the YouTube description | ⚠️ |
 | Video public on YouTube, link in the form | YouTube link set to Public | ⬜ |
-| No third-party trademarks, copyrighted music or material without permission in the video | Follow DEMO_SCRIPT.md: no music unless licensed, no other brands on screen | ⬜ |
+| No third-party trademarks, copyrighted music or material without permission in the video | The edit has no music and no third-party logos; keep other brands and tabs off screen while recording | ⚠️ |
 | App ID from the Developer Console in the form (organizers' Dec 15 checklist update) | `app.id` in `manifest.yml` after `forge register` | ⬜ |
 | Installation link for judges and the review team | Link from the developer console, tested on a second site (SETUP.md step 9) | ⬜ |
 | All instructions needed to get the app working in a judge's environment | "Testing instructions for judges" in `docs/SUBMISSION.md` (no configuration needed) | ✅ |

@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #F4F6FB; }
+    #draft-bg { position: absolute; inset: 0; background: #0B1020; }
+    #draft-frame { position: absolute; left: 160px; top: 120px; width: 1600px; height: 840px; border: 3px dashed #3A4664; border-radius: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; }
+    #draft-tag { font-family: 'JetBrains Mono', monospace; font-size: 34px; letter-spacing: 0.12em; color: #F5A524; }
+    #draft-what { font-size: 46px; font-weight: 700; max-width: 1300px; line-height: 1.25; }
+    #draft-file { font-family: 'JetBrains Mono', monospace; font-size: 30px; color: #8B9BB4; }
+    #draft-warn { font-size: 28px; color: #8B9BB4; }
+  </style>
+  <div id="root" data-composition-id="draft" data-width="1920" data-height="1080">
+    <div id="draft-bg"></div>
+    <div id="draft-frame" data-hold>
+      <div id="draft-tag">FOOTAGE SLOT 09 · PLACEHOLDER</div>
+      <div id="draft-what">Scroll to &quot;Draft for human review&quot;, select all, copy.</div>
+      <div id="draft-file">assets/footage/09-draft.mp4</div>
+      <div id="draft-warn">Replace with a real recording from your dev site before you submit.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#draft-tag", { opacity: 0.6 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0);
+    window.__timelines["draft"] = tl;
+  </script>
+</template>

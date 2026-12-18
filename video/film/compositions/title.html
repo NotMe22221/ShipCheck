@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #F4F6FB; }
+    #title-bg { position: absolute; inset: 0; background: #0B1020; }
+    #title-stack { position: absolute; left: 240px; top: 0; bottom: 0; width: 1440px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+    #title-mark { display: flex; align-items: center; gap: 28px; }
+    #title-tick { width: 96px; height: 96px; border-radius: 22px; background: #3FB27F; display: flex; align-items: center; justify-content: center; font-size: 64px; font-weight: 900; color: #0B1020; }
+    #title-name { font-size: 140px; font-weight: 900; letter-spacing: -0.03em; }
+    #title-line { font-size: 52px; font-weight: 400; color: #C9D2E3; max-width: 1300px; line-height: 1.25; }
+    #title-meta { font-size: 32px; color: #8B9BB4; font-family: 'JetBrains Mono', monospace; }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1920" data-height="1080">
+    <div id="title-bg"></div>
+    <div id="title-stack">
+      <div id="title-mark"><div id="title-tick">✓</div><div id="title-name">ShipCheck</div></div>
+      <div id="title-line">Check release-note claims against live Jira status, before you publish.</div>
+      <div id="title-meta">A Forge app for Jira · read-only</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#title-mark", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+    tl.fromTo("#title-line", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.2);
+    tl.fromTo("#title-meta", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.6);
+    window.__timelines["title"] = tl;
+  </script>
+</template>

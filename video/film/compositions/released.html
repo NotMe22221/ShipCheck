@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #F4F6FB; }
+    #released-bg { position: absolute; inset: 0; background: #0B1020; }
+    #released-frame { position: absolute; left: 160px; top: 120px; width: 1600px; height: 840px; border: 3px dashed #3A4664; border-radius: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; }
+    #released-tag { font-family: 'JetBrains Mono', monospace; font-size: 34px; letter-spacing: 0.12em; color: #F5A524; }
+    #released-what { font-size: 46px; font-weight: 700; max-width: 1300px; line-height: 1.25; }
+    #released-file { font-family: 'JetBrains Mono', monospace; font-size: 30px; color: #8B9BB4; }
+    #released-warn { font-size: 28px; color: #8B9BB4; }
+  </style>
+  <div id="root" data-composition-id="released" data-width="1920" data-height="1080">
+    <div id="released-bg"></div>
+    <div id="released-frame" data-hold>
+      <div id="released-tag">FOOTAGE SLOT 07 · PLACEHOLDER</div>
+      <div id="released-what">The &quot;Done is not released&quot; message.</div>
+      <div id="released-file">assets/footage/07-not-released.mp4</div>
+      <div id="released-warn">Replace with a real recording from your dev site before you submit.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#released-tag", { opacity: 0.6 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0);
+    window.__timelines["released"] = tl;
+  </script>
+</template>

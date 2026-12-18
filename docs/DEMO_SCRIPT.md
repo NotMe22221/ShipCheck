@@ -1,5 +1,7 @@
 # ShipCheck: two-minute YouTube demo outline
 
+> The final cut now follows `video/SCRIPT.md` (AI narration already generated) and `video/README.md` (what to record). Use sections 1 and 2 below to create your issues and the text to paste. The shot list in section 3 is the earlier self-narrated plan, kept as a fallback if you'd rather narrate it yourself.
+
 Record with **your own issues on your own development site**. Do not invent issues, customers or numbers for the video; the blanks below are for real keys you create on the dev site. Fill every `____` before recording.
 
 Use no third-party music unless you have the rights, and keep personal info (email, other tabs, bookmarks) off screen.

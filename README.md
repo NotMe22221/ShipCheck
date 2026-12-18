@@ -78,7 +78,7 @@ npm run check      # all three
 forge lint         # full Forge lint; needs Node 22.23.4+/24.22.1+, the Forge CLI and `forge login`
 ```
 
-Deploying and installing need an Atlassian account: see [docs/SETUP.md](docs/SETUP.md). Demo video plan: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). Devpost text draft: [docs/SUBMISSION.md](docs/SUBMISSION.md). Rules checklist: [docs/SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md). How the core works: [docs/KEY_FUNCTIONS.md](docs/KEY_FUNCTIONS.md).
+Deploying and installing need an Atlassian account: see [docs/SETUP.md](docs/SETUP.md). Demo video: [video/README.md](video/README.md) (script, AI narration, edit, recording steps). Devpost text draft: [docs/SUBMISSION.md](docs/SUBMISSION.md). Rules checklist: [docs/SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md). How the core works: [docs/KEY_FUNCTIONS.md](docs/KEY_FUNCTIONS.md).
 
 ## Limits
 
