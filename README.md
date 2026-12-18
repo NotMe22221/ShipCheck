@@ -76,3 +76,7 @@ Deploying and installing need an Atlassian account: see [docs/SETUP.md](docs/SET
 - Up to 200 non-empty lines, 20,000 characters and 500 unique keys per check.
 - A key for a moved issue is reported as unknown rather than guessed.
 - Status category comes from Jira workflows; a team that marks unfinished work "Done" will see it as complete.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

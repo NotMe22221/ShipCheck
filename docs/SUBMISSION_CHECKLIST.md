@@ -23,7 +23,7 @@ Status key: ✅ done and verified here · ⬜ yours to do (needs sign-in or appr
 | Fits a category: Apps for Business Teams | Marketing users check release-note claims (README, SUBMISSION.md) | ✅ |
 | New project, not published before the Submission Period, with a Forge manifest and at least one Forge module | Repo history starts 2026-12-17; one `jira:projectPage` module and one `function` module | ✅ |
 | Third-party SDKs/APIs used under their terms | Only Atlassian `@forge/*`, React, and dev tools from npm. No external APIs, no egress, no AI API | ✅ |
-| Original work, solely owned, open-source licences respected | All source written for this project; dependencies used as libraries | ✅ (see license flag below) |
+| Original work, solely owned, open-source licences respected | All source written for this project; dependencies used as libraries | ✅ MIT `LICENSE` file matches `package.json` |
 | Can be installed in a judge's test environment via an installation link | Needs production deploy plus Distribution > Sharing (SETUP.md steps 7 to 9) | ⬜ |
 | Runs consistently and works as shown in the video | Unit tests pass locally; must be checked on a real Jira site (SETUP.md step 6, step 9) | ⚠️ |
 
@@ -68,5 +68,4 @@ Status key: ✅ done and verified here · ⬜ yours to do (needs sign-in or appr
 1. **Behaviour on a real Jira site**, including the first-run **Allow access** prompt for `asUser`, issue links built from `siteUrl`, and how `issue/bulkfetch` reports nonexistent keys (handled either way: issue errors become "unavailable", a 400 is split so other keys still get checked).
 2. **`forge lint`** (Node version, above), and whether `forge register` accepts the manifest as is.
 3. **Installation link flow**: the developer console screens may differ from the docs.
-4. **License**: `package.json` says `"license": "MIT"` but there is no `LICENSE` file. Decide whether to add an MIT `LICENSE` (lets others reuse the code) or change it to `"UNLICENSED"`.
-5. **Eligibility** items only you can confirm.
+4. **Eligibility** items only you can confirm.
