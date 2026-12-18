@@ -6,7 +6,7 @@ Deadline: **Tue Dec 22, 2026, 12:00 PM Pacific = 2:00 PM Central.** Leave at lea
 
 ## 0. Local prerequisites (no auth)
 
-- **Node.js 22.23.4+ or 24.22.1+.** The Forge CLI 16.x refuses older versions. This machine had Node 24.18.1 when ShipCheck was built, so update Node first (for example the current 24.x LTS installer from nodejs.org).
+- **Node.js 22.23.4+ or 24.22.1+.** The Forge CLI 16.x refuses older versions. On this machine Node was updated to 24.24.0 and Forge CLI 16.2.0 was installed globally on 2026-12-17 (usage analytics set to off), so you can skip to step 1 here.
 - In the project folder:
   ```powershell
   npm install
@@ -131,7 +131,7 @@ Do this with a site that is not your development install, so you see what a judg
 | API token | Atlassian ID |
 | `forge login` | Email + API token |
 | `forge register`, `forge deploy`, `forge install`, `forge tunnel`, `forge deploy -e production` | Forge CLI logged in |
-| `forge lint` | Runs locally; may ask you to log in or accept terms the first time in some CLI versions |
+| `forge lint` | Forge CLI logged in (CLI 16.2.0 refuses to lint without `forge login`) |
 | "Allow access" in Jira the first time the page opens | Signed-in Jira user (each judge too) |
 | Developer console distribution / installation link | Atlassian ID (app owner) |
 | Installing via the link | Admin of the target Jira site |

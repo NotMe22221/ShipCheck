@@ -50,7 +50,7 @@ Status key: ✅ done and verified here · ⬜ yours to do (needs sign-in or appr
 | TypeScript typecheck against the real Forge types | `npm run typecheck` | ✅ |
 | Bundle check of resolver and UI Kit frontend | `npm run bundle` | ✅ |
 | Manifest schema validation (`@forge/manifest`) | `npm run lint:manifest` | ✅ |
-| Full `forge lint` | `forge lint` | ⬜ not run: Forge CLI 16.2.0 needs Node 22.23.4+ or 24.22.1+; this machine has 24.18.1 |
+| Full `forge lint` | `forge lint` | ⬜ not run yet: Node is now 24.24.0 and Forge CLI 16.2.0 is installed, but `forge lint` requires `forge login` first |
 
 ## Integrity review (2026-12-17)
 
@@ -66,6 +66,6 @@ Status key: ✅ done and verified here · ⬜ yours to do (needs sign-in or appr
 ## Flags: could not verify here
 
 1. **Behaviour on a real Jira site**, including the first-run **Allow access** prompt for `asUser`, issue links built from `siteUrl`, and how `issue/bulkfetch` reports nonexistent keys (handled either way: issue errors become "unavailable", a 400 is split so other keys still get checked).
-2. **`forge lint`** (Node version, above), and whether `forge register` accepts the manifest as is.
+2. **`forge lint`** (needs `forge login`), and whether `forge register` accepts the manifest as is.
 3. **Installation link flow**: the developer console screens may differ from the docs.
 4. **Eligibility** items only you can confirm.

@@ -66,7 +66,7 @@ npm test           # parser, classifier, Jira client, end-to-end and production-
 npm run build      # TypeScript typecheck + esbuild bundle check of resolver and frontend
 npm run lint:manifest  # validates manifest.yml with Atlassian's @forge/manifest schema package
 npm run check      # all three
-forge lint         # full Forge lint; needs the Forge CLI and Node 22.23.4+/24.22.1+
+forge lint         # full Forge lint; needs Node 22.23.4+/24.22.1+, the Forge CLI and `forge login`
 ```
 
 Deploying and installing need an Atlassian account: see [docs/SETUP.md](docs/SETUP.md). Demo video plan: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). Devpost text draft: [docs/SUBMISSION.md](docs/SUBMISSION.md). Rules checklist: [docs/SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md). How the core works: [docs/KEY_FUNCTIONS.md](docs/KEY_FUNCTIONS.md).
