@@ -1,0 +1,75 @@
+# ShipCheck
+
+**Check release-note claims against live Jira status before marketing publishes them.**
+
+Codegeist 2026 entry, category **Apps for Business Teams**. Built on Atlassian Forge (UI Kit, TypeScript) as a Jira project page.
+
+## The problem
+
+Marketers write release notes and launch posts from roadmaps, Slack threads and memory. Claims go out for features that are still in review, or were descoped. Engineers then have to correct public copy after the fact.
+
+## What ShipCheck does
+
+1. A marketer opens **ShipCheck** from the Jira project sidebar.
+2. They paste release notes, one claim per line, with Jira keys in brackets:
+   ```
+   - Export any dashboard to PDF [NWN-101]
+   - Search is faster and smarter [NWN-102, NWN-108]
+   - Improved onboarding emails
+   ```
+3. ShipCheck reads the **current** status of every linked issue **as that user**, and labels each line:
+
+| Label | When |
+|---|---|
+| **linked work complete** | Every linked issue was found and is in Jira's *Done* status category. |
+| **open work** | At least one linked issue was found and is not done (To Do, In Progress, In Review...). |
+| **needs review** | No key on the line, or a linked issue is missing, private to this user, or could not be loaded. Unknown is never counted as done. |
+
+4. Each line shows links to the issues, their status, and the reasons for the label.
+5. **Refresh statuses** re-checks the same text after work moves in Jira.
+6. A **draft for human review** groups claims into "confirm availability", "hold" and "needs review", ready to copy into a review doc.
+
+ShipCheck never says a feature is *deployed* or *released*. "Done" in Jira only means the linked work is marked complete; the UI and the draft say so every time.
+
+## Safety and permissions
+
+- **Read-only.** One scope: `read:jira-work`. The app never creates, edits or transitions issues.
+- **Current user only.** All Jira calls use `api.asUser()`, so Jira applies the user's own Browse Projects and issue-security permissions. A private issue looks exactly like a missing one ("Not found or no access"), so ShipCheck does not reveal that it exists.
+- **No external services, no AI API.** No egress permissions; nothing leaves Atlassian. Classification is deterministic rules, tested.
+- **No demo data in production.** Fictional fixtures live only in `test/fixtures/`; `test/productionGuard.test.ts` fails the build if `src/` imports them.
+
+## How it works
+
+```
+src/
+  index.ts                 Forge resolver: checkReleaseNotes -> api.asUser().requestJira(bulkfetch)
+  frontend/index.tsx       UI Kit project page (TextArea, DynamicTable, Lozenge, Link, buttons)
+  core/parser.ts           One claim per line, [KEY-1, KEY-2] references, de-duplication, limits
+  core/classifier.ts       The three labels and their reasons
+  core/draft.ts            Copyable draft for human review
+  core/checkReleaseNotes.ts  parse -> fetch -> classify -> draft (Jira call injected)
+  jira/issueClient.ts      POST /rest/api/3/issue/bulkfetch in chunks of 100; errors -> unknown
+test/                      Vitest suites + fictional fixture (fakeJira.ts)
+manifest.yml               jira:projectPage + function, scope read:jira-work, runtime nodejs24.x
+```
+
+Jira API: `POST /rest/api/3/issue/bulkfetch` with `fields: ["summary","status"]` (up to 100 keys per call, classic scope `read:jira-work`). Keys Jira does not return become "unavailable"; HTTP errors, rate limits and network failures become "error". Both classify as *needs review*.
+
+## Run locally
+
+```powershell
+npm install
+npm test           # parser, classifier, Jira client, end-to-end and production-guard tests
+npm run build      # TypeScript typecheck + esbuild bundle check of resolver and frontend
+npm run lint:manifest  # validates manifest.yml with Atlassian's @forge/manifest schema package
+npm run check      # all three
+forge lint         # full Forge lint; needs the Forge CLI and Node 22.23.4+/24.22.1+
+```
+
+Deploying and installing need an Atlassian account: see [docs/SETUP.md](docs/SETUP.md). Demo video plan: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). Devpost text draft: [docs/SUBMISSION.md](docs/SUBMISSION.md).
+
+## Limits
+
+- Up to 200 non-empty lines, 20,000 characters and 500 unique keys per check.
+- A key for a moved issue is reported as unknown rather than guessed.
+- Status category comes from Jira workflows; a team that marks unfinished work "Done" will see it as complete.

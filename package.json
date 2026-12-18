@@ -1,0 +1,30 @@
+{
+  "name": "shipcheck",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ShipCheck: a read-only Jira project page that checks release-note claims against the current status of linked Jira issues.",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "bundle": "node scripts/bundle-check.mjs",
+    "build": "npm run typecheck && npm run bundle",
+    "lint:manifest": "node scripts/validate-manifest.mjs",
+    "lint:forge": "forge lint",
+    "check": "npm test && npm run build && npm run lint:manifest"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/bridge": "^7.5.1",
+    "@forge/react": "^12.6.2",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.3.33",
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

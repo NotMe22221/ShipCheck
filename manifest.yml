@@ -1,0 +1,24 @@
+modules:
+  jira:projectPage:
+    - key: shipcheck-project-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: ShipCheck
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.tsx
+permissions:
+  scopes:
+    # Read-only. Used by POST /rest/api/3/issue/bulkfetch, called with
+    # api.asUser(), so Jira only returns issues the current user can browse.
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+  # Replace with your own app id: run `forge register` (needs `forge login`).
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
