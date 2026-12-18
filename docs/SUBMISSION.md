@@ -6,6 +6,8 @@
 
 **Category:** Apps for Business Teams. Bonus prizes: none selected.
 
+**Source code:** https://github.com/NotMe22221/ShipCheck
+
 ## Inspiration
 Marketing teams publish release notes and launch posts from roadmaps and memory. When a claim covers work that's still in review, someone has to correct public copy later. The information to prevent that is already in Jira; it just isn't in front of the marketer.
 
