@@ -4,6 +4,8 @@
 
 Codegeist 2026 entry, category **Apps for Business Teams**. Built on Atlassian Forge (UI Kit, TypeScript) as a Jira project page.
 
+Source: https://github.com/NotMe22221/ShipCheck
+
 ## The problem
 
 Marketers write release notes and launch posts from roadmaps, Slack threads and memory. Claims go out for features that are still in review, or were descoped. Engineers then have to correct public copy after the fact.
